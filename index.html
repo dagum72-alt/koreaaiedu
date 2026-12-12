@@ -894,7 +894,7 @@ footer a:hover{color:var(--cyan);}
         </button>
         <button type="button" class="promo-pause" id="promoPause" aria-label="미리보기 멈추기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
         <i class="promo-bar" id="promoBar"><b></b></i>
-        <span class="promo-wait" id="promoWait" role="status" hidden>소리를 준비하고 있습니다</span>
+        <span class="promo-wait" id="promoWait" role="status" hidden>소리를 준비하고 있습니다. 곧 처음부터 시작합니다</span>
         <div class="promo-end" id="promoEnd" hidden>
           <p>AIELP 최고위과정 4기<br>2027년 1월 20일 개강</p>
           <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
@@ -1713,7 +1713,7 @@ function initPromo(){
   var start = document.getElementById('promoStart'), end = document.getElementById('promoEnd');
   var wait = document.getElementById('promoWait'), pause = document.getElementById('promoPause');
   var barWrap = document.getElementById('promoBar'), bar = barWrap.firstElementChild;
-  var full = false, joined = false, live = false, seen = false, stopped = false, timer = 0;
+  var full = false, live = false, seen = false, stopped = false, timer = 0;
   v.muted = true;
   function play(){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
   function loadFull(){ if(!f.src){ f.preload = 'auto'; f.src = 'assets/aielp-promo.mp4'; } }
@@ -1727,6 +1727,22 @@ function initPromo(){
       play();
     }, {threshold:[0,.9]}).observe(v);
   }
+  // PC에 따라 스피커를 처음 켜는 데 수십 초가 걸린다. 화면을 처음 누를 때 소리 없는 파일로 미리 켜 두면 영상 소리가 바로 나온다
+  var warm = null;
+  function warmUp(){
+    if(warm || !matchMedia('(hover:hover) and (pointer:fine)').matches) return; // 휴대폰은 듣던 음악이 끊길 수 있어 제외
+    warm = document.createElement('video');
+    warm.loop = true;
+    warm.src = 'assets/aielp-warm.mp4';
+    var p = warm.play();
+    if(p && p.catch) p.catch(function(){ warm = null; });
+    setTimeout(function cool(){
+      if(full && !f.paused){ setTimeout(cool, 60000); return; }
+      if(warm) warm.pause();
+      warm = null;
+    }, 300000);
+  }
+  document.addEventListener('click', warmUp, true);
   // 미리보기가 돌기 시작하면 전체 영상을 미리 받아 두어, 누르는 즉시 소리가 나오게 한다
   v.addEventListener('playing', function(){
     var c = navigator.connection;
@@ -1740,44 +1756,24 @@ function initPromo(){
   });
   v.addEventListener('timeupdate', function(){ if(!full && v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
   function playFull(){
-    full = true; joined = live = false;
+    full = true; live = false;
     start.hidden = pause.hidden = barWrap.hidden = end.hidden = true;
     loadFull();
     f.currentTime = 0;
     var p = f.play();
     if(p && p.catch) p.catch(function(err){ if(err.name === 'NotAllowedError'){ f.muted = true; f.play(); } });
-    timer = setTimeout(coverSlowSound, 600);
+    // 소리가 늦으면 미리보기를 계속 보여 주다가, 준비되는 대로 첫 장면부터 소리와 함께 시작한다
+    timer = setTimeout(function(){ wait.hidden = v.hidden = false; play(); }, 600);
     watch();
   }
   function watch(){
-    if(!full || joined) return;
-    if(f.currentTime > .02) goLive(); else requestAnimationFrame(watch);
-  }
-  // 영상은 받았는데 PC의 스피커가 늦게 켜지는 경우: 소리 없는 같은 영상을 먼저 보여준다
-  function coverSlowSound(){
-    if(!full || joined) return;
-    if(f.readyState < 3){ timer = setTimeout(coverSlowSound, 300); return; }
-    v.hidden = false; v.loop = false;
-    v.removeAttribute('poster');
-    v.src = 'assets/aielp-promo-silent.mp4';
-    play();
-    wait.hidden = false;
-  }
-  // 소리 있는 영상이 움직이기 시작하면, 보고 있던 장면에 맞춰 넘겨준다
-  function goLive(){
-    if(joined) return;
-    joined = true;
-    clearTimeout(timer);
-    if(wait.hidden){ show(); return; }
-    var t = v.currentTime;
-    f.currentTime = t;
-    (function ready(){
-      if(!full || live) return;
-      if(f.paused || (!f.seeking && f.currentTime > t + .03)) show(); else requestAnimationFrame(ready);
-    })();
+    if(!full || live) return;
+    if(f.currentTime > .02) show(); else requestAnimationFrame(watch);
   }
   function show(){
+    if(live) return;
     live = true;
+    clearTimeout(timer);
     wait.hidden = true;
     f.controls = true;
     v.pause(); v.hidden = true;
@@ -1794,10 +1790,9 @@ function initPromo(){
     end.hidden = false;
     stopped = true; // 끝난 뒤에는 미리보기를 다시 돌리지 않는다
   }
-  f.addEventListener('timeupdate', function(){ if(full && f.currentTime > .02) goLive(); });
-  f.addEventListener('pause', function(){ if(full && !f.ended) goLive(); }); // 준비 중에 안내창을 열면 멈춘 채로 넘긴다
+  f.addEventListener('timeupdate', function(){ if(full && f.currentTime > .02) show(); });
+  f.addEventListener('pause', function(){ if(full && !f.ended) show(); }); // 준비 중에 안내창을 열면 멈춘 채로 넘긴다
   f.addEventListener('ended', function(){ if(full) finish(); });
-  v.addEventListener('ended', function(){ if(full && !live) finish(); });
   start.addEventListener('click', playFull);
   document.getElementById('promoReplay').addEventListener('click', playFull);
 }
