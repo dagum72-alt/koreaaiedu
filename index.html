@@ -577,6 +577,13 @@ footer a:hover{color:var(--cyan);}
 .events::before{content:'';position:absolute;top:-180px;right:-120px;width:600px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(34,199,229,.22),transparent 70%);}
 .ev-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1080px;margin:0 auto;position:relative;}
 .ev-card{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;color:#fff;transition:.25s;}
+.ev-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px);}
+.ev-time{margin:14px 0 20px;border-top:1px solid #E6EAF2;}
+.ev-time>div{display:flex;gap:16px;padding:10px 4px;border-bottom:1px solid #E6EAF2;font-size:14.5px;line-height:1.55;}
+.ev-time b{width:44px;flex-shrink:0;color:#0B4FC4;font-weight:700;}.ev-time p{flex:1;margin:0;word-break:keep-all;}
+.ev-time strong{color:var(--ink);font-weight:700;}.ev-time em{font-style:normal;font-size:12.5px;font-weight:700;color:#C2500A;margin-left:4px;}
+.ev-time small{display:block;font-size:13.5px;color:var(--muted);}.ev-time i{font-style:normal;color:var(--muted);white-space:nowrap;}
+.gala-poster-trio.ev-one{grid-template-columns:1fr;max-width:460px;}.gala-poster-trio.ev-one img{aspect-ratio:auto;}
 .ev-card:hover{background:rgba(255,255,255,.09);border-color:rgba(34,199,229,.5);transform:translateY(-4px);}
 .ev-thumb{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--navy-2);box-shadow:0 10px 24px rgba(0,0,0,.35);}
 .ev-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -587,7 +594,7 @@ footer a:hover{color:var(--cyan);}
 .ev-body p{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.7);word-break:keep-all;margin-bottom:8px;}
 .ev-meta{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.5;word-break:keep-all;}
 .ev-more{display:inline-flex;margin-top:12px;font-size:14.5px;font-weight:700;color:var(--cyan);}
-@media (max-width:860px){.ev-cards{grid-template-columns:1fr;max-width:560px;}}
+@media (max-width:860px){.ev-cards{grid-template-columns:1fr;max-width:560px;}.ev-card:last-child:nth-child(odd){width:100%;}}
 @media (max-width:520px){.ev-card{grid-template-columns:96px 1fr;gap:14px;padding:14px;}.ev-body h3{font-size:18px;}.ev-body p{font-size:13.5px;}}
 
 /* ── 비전 ── */
@@ -756,7 +763,7 @@ footer a:hover{color:var(--cyan);}
     </div>
     <div class="hp-body" onclick="closeHomePopup('hpSummit');openModal('tpl-summit-detail')">
       <span class="hp-cta">자세히 보기 →</span>
-      <img src="assets/summit-2026-main-v2.webp" alt="AI FUTURE SUMMIT 2026 KAIST 미래전략 2027 특별 포럼 포스터 · 12월 17일(목) 그랜드모먼트 화이트홀 B2">
+      <img src="assets/summit-2026-main-v3.webp" alt="AI FUTURE SUMMIT 2026 KAIST 미래전략 2027 특별 포럼 포스터 · 12월 17일(목) 그랜드모먼트 화이트홀 B2">
     </div>
     <div class="hp-foot">
       <label><input type="checkbox" onclick="event.stopPropagation()" onchange="if(this.checked)hidePopupToday('hpSummit','popup_summit_hide')"> 오늘 하루 보지 않기</label>
@@ -916,7 +923,7 @@ footer a:hover{color:var(--cyan);}
         <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
       </div>
       <a class="promo-summit" href="#" onclick="openModal('tpl-summit-detail');return false;">
-        <img src="assets/summit-2026-main-v2.webp" alt="">
+        <img src="assets/summit-2026-main-v3.webp" alt="">
         <span><b>12월 17일 AI FUTURE SUMMIT 2026</b>그랜드모먼트 화이트홀 B2</span>
         <em>자세히 보기 →</em>
       </a>
@@ -1202,16 +1209,6 @@ footer a:hover{color:var(--cyan);}
       <p>AIELP는 수료와 함께 끝나는 과정이 아닙니다.<br>리더와 기업, 기관과 전문가가 <br class="mob">지속적으로 교류하고 협업하며<br>AI 시대의 새로운 기회를 <br class="mob">함께 만드는 네트워크입니다.</p>
     </div>
     <div class="ev-cards">
-      <a class="ev-card" href="#" onclick="openModal('tpl-gala-detail');return false;">
-        <div class="ev-thumb"><img data-from='#tpl-gala-detail img[alt$="포스터 1"]' alt="AI Innovation Gala 2026 포스터"></div>
-        <div class="ev-body">
-          <span class="ev-tag done">성황리 종료</span>
-          <h3>AI Innovation Gala 2026</h3>
-          <p>AI 산업·기술·콘텐츠·엔터테인먼트가 한 무대에서 만난 AI 갈라 SHOW</p>
-          <div class="ev-meta">2026.09.09(수) PM 5:30<br>그랜드모먼트 B4 클래식홀</div>
-          <span class="ev-more">자세히 보기 →</span>
-        </div>
-      </a>
       <a class="ev-card" href="#" onclick="openModal('tpl-summit-detail');return false;">
         <div class="ev-thumb"><img data-from="#tpl-summit-detail img" alt="AI FUTURE SUMMIT 2026 포스터"></div>
         <div class="ev-body">
@@ -1219,7 +1216,28 @@ footer a:hover{color:var(--cyan);}
           <span class="ev-sub">KAIST 미래전략 2027 특별 포럼</span>
           <h3>AI FUTURE SUMMIT 2026</h3>
           <p>리더의 AI가 기업의 미래를 결정합니다</p>
-          <div class="ev-meta">2026.12.17(목) PM 6:00<br>그랜드모먼트 화이트홀 B2</div>
+          <div class="ev-meta">2026.12.17(목) PM 6:00~9:00<br>그랜드모먼트 화이트홀 B2</div>
+          <span class="ev-more">자세히 보기 →</span>
+        </div>
+      </a>
+      <a class="ev-card" href="#" onclick="openModal('tpl-cinema-detail');return false;">
+        <div class="ev-thumb"><img data-from="#tpl-cinema-detail img" alt="투모로우 AI 시네마 셀렉션 포스터"></div>
+        <div class="ev-body">
+          <span class="ev-tag">12.16 개최 예정</span>
+          <span class="ev-sub">AI CINEMA IN HAEUNDAE</span>
+          <h3>투모로우 AI 시네마 셀렉션</h3>
+          <p>알렉산더 프로젝트 외 AI 영화 상영과 특별강연</p>
+          <div class="ev-meta">2026.12.16(수) PM 6:30~7:55<br>CGV 해운대 1관</div>
+          <span class="ev-more">상영 시간표 보기 →</span>
+        </div>
+      </a>
+      <a class="ev-card" href="#" onclick="openModal('tpl-gala-detail');return false;">
+        <div class="ev-thumb"><img data-from='#tpl-gala-detail img[alt$="포스터 1"]' alt="AI Innovation Gala 2026 포스터"></div>
+        <div class="ev-body">
+          <span class="ev-tag done">성황리 종료</span>
+          <h3>AI Innovation Gala 2026</h3>
+          <p>AI 산업·기술·콘텐츠·엔터테인먼트가 한 무대에서 만난 AI 갈라 SHOW</p>
+          <div class="ev-meta">2026.09.09(수) PM 5:30<br>그랜드모먼트 B4 클래식홀</div>
           <span class="ev-more">자세히 보기 →</span>
         </div>
       </a>
@@ -1586,25 +1604,42 @@ footer a:hover{color:var(--cyan);}
 
 
 
+<div id="tpl-cinema-detail" style="display:none;">
+  <span class="modal-kicker">EVENTS &amp; NETWORK</span>
+  <h3>투모로우 AI 시네마 셀렉션</h3>
+  <p class="modal-sub">AI CINEMA IN HAEUNDAE — 알렉산더 프로젝트 외 AI 영화 상영과 특별강연</p>
+  <div class="gala-poster-trio ev-one"><img src="assets/cinema-20261216.webp" alt="투모로우 AI 시네마 셀렉션 포스터와 상영 시간표" onclick="openImageLightbox(this.src,this.alt)"></div>
+  <div class="svc-modal-body">
+    <div class="gala-detail-grid">
+      <div><b>일시</b>2026년 12월 16일(수) 18:30~19:55</div>
+      <div><b>장소</b>CGV 해운대 1관</div>
+      <div><b>주최</b>한국인공지능전문교육원 · (사)내일의에이아이네트워크</div>
+      <div><b>주관</b>AI콘텐츠융합위원회</div>
+    </div>
+    <div class="gala-section-title">상영 시간표 · 영화 8편 약 65분, 특강 포함 약 85분</div>
+    <div class="ev-time"><div><b>18:30</b><p><strong>한국 영화의 NEXT, AI시네마 <em>AI 특별강연</em></strong><small>박진호 교수 · KAIST 김재철AI대학원 초빙교수</small></p><i>20분</i></div><div><b>18:50</b><p><strong>알렉산더 프로젝트 <em>개막작</em></strong><small>박진호 · 이태슬 · 정희택 · 원종훈 · 박상화</small></p><i>30분</i></div><div><b>19:20</b><p><strong>시네마 제네시스</strong><small>비주얼센터 &amp; ETRI 공동제작</small></p><i>4분</i></div><div><b>19:24</b><p><strong>마르코폴로 몽골</strong></p><i>5분</i></div><div><b>19:29</b><p><strong>우리가 만든 눈사람</strong><small>제유나 감독</small></p><i>12분</i></div><div><b>19:41</b><p><strong>견생 이중생활</strong><small>이소연 · 윤인선 · 김현호 · 박정원</small></p><i>3분 30초</i></div><div><b>19:44</b><p><strong>너에게</strong><small>안은선 · 이슬기 · 이예원</small></p><i>5분</i></div><div><b>19:49</b><p><strong>날아라 오케스트라</strong><small>황규태 · 황선아 · 김다영</small></p><i>3분</i></div><div><b>19:52</b><p><strong>한획의 천년, 붓이 그린 오천년 <em>폐막작</em></strong><small>원종훈 감독</small></p><i>3분</i></div></div>
+  </div>
+  <div class="modal-cta">
+    <a class="mc-phone" href="tel:18008327">📞 참가 문의 1800-8327</a>
+    <a class="mc-kakao" href="http://pf.kakao.com/_cfUPX">💬 카카오톡 문의</a>
+  </div>
+</div>
+
+
 <div id="tpl-summit-detail" style="display:none;">
   <span class="modal-kicker">EVENTS &amp; NETWORK</span>
   <h3>AI FUTURE SUMMIT 2026</h3>
   <p class="modal-sub">KAIST 미래전략 2027 특별 포럼 — 리더의 AI가 기업의 미래를 결정합니다.<br>AI 시대, 새로운 사회계약을 묻고 답하다. 미래의 변화를 읽고, 기업의 성장 전략을 찾다.</p>
-  <div class="gala-poster-trio"><img src="assets/summit-2026-main-v2.webp" alt="AI FUTURE SUMMIT 2026 포스터 1" onclick="openImageLightbox(this.src,this.alt)"><img src="assets/summit-2026-poster-2.webp" alt="AI FUTURE SUMMIT 2026 포스터 2" onclick="openImageLightbox(this.src,this.alt)"><img src="assets/summit-2026-poster-3-b2.webp" alt="AI FUTURE SUMMIT 2026 포스터 3" onclick="openImageLightbox(this.src,this.alt)"></div>
+  <div class="gala-poster-trio"><img src="assets/summit-2026-main-v3.webp" alt="AI FUTURE SUMMIT 2026 포스터 1" onclick="openImageLightbox(this.src,this.alt)"><img src="assets/summit-2026-poster-2.webp" alt="AI FUTURE SUMMIT 2026 포스터 2" onclick="openImageLightbox(this.src,this.alt)"><img src="assets/summit-2026-poster-3-b2.webp" alt="AI FUTURE SUMMIT 2026 포스터 3" onclick="openImageLightbox(this.src,this.alt)"></div>
   <div class="svc-modal-body">
     <div class="gala-detail-grid">
-      <div><b>일시</b>2026년 12월 17일(목) 오후 6:00</div>
+      <div><b>일시</b>2026년 12월 17일(목) 네트워킹 16:30~18:00 · 서밋 18:00~21:00</div>
       <div><b>장소</b>그랜드모먼트 화이트홀 B2</div>
       <div><b>공동주최</b>(사)내일의AI네트워크 · KAIST 미래전략연구센터 · 한국인공지능전문교육원</div>
       <div><b>주관</b>(유)씨네버스C&amp;C</div>
     </div>
-    <div class="gala-section-title">프로그램</div>
-    <div class="gala-track-list">
-      <div><span>01</span>KAIST 미래전략 2027 주제발표</div>
-      <div><span>02</span>CEO 미래토론 · 기업인 질의응답</div>
-      <div><span>03</span>AI × HUMAN 크리스마스 공연</div>
-      <div><span>04</span>TOMORROW VISION 2027</div>
-    </div>
+    <div class="gala-section-title">행사 일정</div>
+    <div class="ev-time"><div><b>16:30</b><p><strong>네트워킹</strong></p></div><div><b>18:00</b><p><strong>석식</strong></p></div><div><b>18:31</b><p><strong>개막 영상</strong></p></div><div><b>18:34</b><p><strong>개막·축사·환영사</strong><small>축사 정재민 KAIST 부총장 · 차재권 국립부경대 부총장 · 김수진 부산기술창업투자원 원장</small></p></div><div><b>18:54</b><p><strong>발제 1 · AI 시대의 새로운 사회계약</strong><small>서용석 KAIST 교수</small></p></div><div><b>19:12</b><p><strong>발제 2 · AI 시대, 중소·중견기업의 생존과 도약</strong><small>이대중 부산대 교수</small></p></div><div><b>19:18</b><p><strong>발제 3 · 노동시장 이중구조와 대안</strong><small>박가열 한국고용정보연구원</small></p></div><div><b>19:34</b><p><strong>초청 발제 · 부산 제3개항 비전과 전략</strong><small>초의수 신라대 명예교수</small></p></div><div><b>19:50</b><p><strong>현장 질의응답</strong><small>네 건의 발제</small></p></div><div><b>20:00</b><p><strong>정책 프레젠테이션</strong><small>지역 산업·경영 정책</small></p></div><div><b>20:10</b><p><strong>기업 사례 발표</strong><small>AI 에이전트의 업무자동화</small></p></div><div><b>20:28</b><p><strong>축하 공연</strong><small>전자바이올린·테너·소프라노</small></p></div><div><b>20:46</b><p><strong>2027 비전 발표</strong><small>투모로우 포럼 2027</small></p></div><div><b>20:54</b><p><strong>폐막</strong><small>21:00 행사 종료</small></p></div></div>
   </div>
   <div class="modal-cta">
     <a class="mc-phone" href="tel:18008327">📞 참가 문의 1800-8327</a>
@@ -1624,7 +1659,7 @@ function openModal(id){
   var promo = document.getElementById('promoFull');
   if(promo) promo.pause(); // 소개 영상 소리와 겹치지 않게
   content.innerHTML = tpl.innerHTML;
-  overlay.classList.add('open');
+  overlay.classList.add('open'); overlay.scrollTop = 0; overlay.firstElementChild.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   // 클릭(사용자 동작) 직후이므로 소리 포함 자동 재생. 차단되면 음소거로 재시도
   var v = content.querySelector('video[data-autoplay]');
