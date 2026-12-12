@@ -236,6 +236,16 @@ header.on{background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(10,24,54,.
 .modal-cta a.mc-kakao{background:linear-gradient(120deg,#8DC63F,#B6E60E);color:#0A1836;}
 .modal-cta a.mc-phone{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(30,111,240,.3);}
 
+.btn-plan{background:#fff;color:var(--royal);border:1.5px solid var(--royal);cursor:pointer;font-family:inherit;}
+.btn-plan:hover{background:#EEF2FA;transform:translateY(-3px);}
+.plan-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:30px;}
+.plan-facts div{background:#F7F9FD;border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.6;color:var(--ink);word-break:keep-all;}
+.plan-facts b{display:block;font-size:13px;color:var(--royal);}
+.plan-group{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:30px 0 0;padding-bottom:10px;border-bottom:2px solid var(--royal);font-weight:700;font-size:19px;color:var(--ink);}
+.modal-box .curr-body h4 small{font-size:14px;font-weight:600;color:var(--muted);}
+.plan-group small{font-size:14px;font-weight:600;color:var(--muted);}
+@media(max-width:760px){.plan-facts{grid-template-columns:1fr;}.modal-box .curr-item{gap:10px;}.modal-box .curr-num{width:58px;}}
+
 /* 커리큘럼 탭 */
 .curr-tabs{display:flex;gap:8px;margin-bottom:26px;border-bottom:2px solid #EEF1F6;flex-wrap:wrap;}
 .curr-poster{display:block;width:100%;max-width:340px;margin:0 auto 28px;border-radius:14px;box-shadow:0 14px 34px rgba(10,24,54,.14);border:1px solid #EEF1F6;}
@@ -760,7 +770,7 @@ footer a:hover{color:var(--cyan);}
     </div>
     <a class="hp-body" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">
       <span class="hp-cta">상담신청하기 →</span>
-      <img src="assets/9ae22a40cb708c68.jpg" alt="AIELP 최고위과정 4기 포스터">
+      <img src="assets/aielp-4gi-poster-20270224.webp" alt="AIELP 최고위과정 4기 포스터 · 2027년 2월 24일~6월 2일 매주 수요일 18:00~21:00 벡스코">
     </a>
     <div class="hp-foot">
       <label><input type="checkbox" onclick="event.stopPropagation()" onchange="if(this.checked)hidePopupToday('hpAielp4','popup_aielp4_hide')"> 오늘 하루 보지 않기</label>
@@ -793,7 +803,7 @@ footer a:hover{color:var(--cyan);}
   <div class="wrap">
     <div class="group">
       <span class="g-line1"><span class="tag">모집중</span> <b style="color:#fff">AIELP 최고위과정 4기</b></span>
-      <span class="g-line2">2027년 1월 20일 개강 · BEXCO</span>
+      <span class="g-line2">2027년 2월 24일 개강 · BEXCO</span>
       <a class="g-apply" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">상담신청하기 →</a>
     </div>
   </div>
@@ -896,13 +906,13 @@ footer a:hover{color:var(--cyan);}
         <i class="promo-bar" id="promoBar"><b></b></i>
         <span class="promo-wait" id="promoWait" role="status" hidden>소리를 준비하고 있습니다. 곧 처음부터 시작합니다</span>
         <div class="promo-end" id="promoEnd" hidden>
-          <p>AIELP 최고위과정 4기<br>2027년 1월 20일 개강</p>
+          <p>AIELP 최고위과정 4기<br>2027년 2월 24일 개강</p>
           <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
           <div><a href="http://pf.kakao.com/_cfUPX" target="_blank" rel="noopener">다른 과정 카톡문의</a><button type="button" id="promoReplay">다시 보기</button></div>
         </div>
       </div>
       <div class="promo-apply">
-        <span><b>AIELP 최고위과정 4기</b>2027년 1월 20일 개강</span>
+        <span><b>AIELP 최고위과정 4기</b>2027년 2월 24일 개강</span>
         <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
       </div>
       <a class="promo-summit" href="#" onclick="openModal('tpl-summit-detail');return false;">
@@ -1117,7 +1127,7 @@ footer a:hover{color:var(--cyan);}
       <div class="a-overlay">
         <div class="t">AIELP 최고위과정 4기</div>
         <div class="row">
-          <span class="pill">1/20 개강</span><span class="pill">BEXCO 컨벤션홀</span><span class="pill">매주 수요일 PM 7–9</span>
+          <span class="pill">2/24 개강</span><span class="pill">BEXCO 컨벤션홀</span><span class="pill">매주 수요일 18:00–21:00</span>
         </div>
       </div>
     </div>
@@ -1133,8 +1143,9 @@ footer a:hover{color:var(--cyan);}
       </div>
       <div class="cta-row">
         <a class="btn btn-grad" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기</a>
-        <button type="button" class="lecturer-card" style="margin-top:12px;" onclick="openImageLightbox('assets/9ae22a40cb708c68.jpg','AIELP 최고위과정 4기 강사진')">
-          <img src="assets/76547b2bf15c61af.jpg" alt="AIELP 최고위과정 4기 포스터" style="width:52px;height:52px;object-fit:cover;border-radius:10px;flex-shrink:0;box-shadow:0 4px 10px rgba(16,24,42,.18);">
+        <button type="button" class="btn btn-plan" onclick="openModal('tpl-aielp4-plan')">4기 강의계획표 보기</button>
+        <button type="button" class="lecturer-card" style="margin-top:12px;" onclick="openImageLightbox('assets/aielp-4gi-poster-20270224.webp','AIELP 최고위과정 4기 강사진')">
+          <img src="assets/aielp-4gi-poster-20270224.webp" alt="AIELP 최고위과정 4기 포스터" style="width:52px;height:52px;object-fit:cover;border-radius:10px;flex-shrink:0;box-shadow:0 4px 10px rgba(16,24,42,.18);">
           <span>AIELP 4기 강사진 보기 →</span>
         </button>
       </div>
@@ -1259,6 +1270,31 @@ footer a:hover{color:var(--cyan);}
 </div>
 
 <!-- 모달 콘텐츠 템플릿 (숨김) -->
+<div id="tpl-aielp4-plan" style="display:none;">
+  <span class="modal-kicker">AIELP 4기</span>
+  <h3>AIELP 최고위과정 4기 강의계획표</h3>
+  <p class="modal-sub">기업의 AI 전환을 이끄는 리더를 위한 13회 과정입니다.</p>
+  <div class="plan-facts"><div><b>일정</b>2027년 2월 24일 ~ 6월 2일<br>3월 31일, 5월 5일 휴강</div><div><b>시간·장소</b>매주 수요일 18:00~21:00<br>벡스코(BEXCO)</div><div><b>구성</b>이론 5회, 기본 실습 5회<br>자동화 실습 2회, 창의경영·수료 1회</div></div>
+  <div class="plan-group">경영 인사이트와 기업 전환<small>이론 5회</small></div>
+  <div class="curr-item"><div class="curr-num"><b>1회</b><span>2.24(수)</span><span>O/T · 이론</span></div><div class="curr-body"><h4>경영의 언어로 AI를 이해하는 법</h4><p class="curr-teacher">정다금 · 한국인공지능전문교육원 원장</p><ul><li>AI가 재편하는 산업과 기업 경영 환경</li><li>경쟁 기업의 AI 활용 사례와 대응 전략</li><li>생성형 AI에서 행동하는 AI 에이전트로의 진화</li></ul><span class="curr-result">결과 AI 시대 경영자의 전략적 관점</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>2회</b><span>3.3(수)</span><span>이론</span></div><div class="curr-body"><h4>AI 전환 시대의 리더십</h4><p class="curr-teacher">이경전 · 경희대학교 교수</p><ul><li>인간과 AI가 함께 만드는 새로운 업무 구조</li><li>AI 기반 비즈니스 모델과 기업 혁신 사례</li><li>AI 시대 리더가 준비해야 할 조직과 인재 전략</li></ul><span class="curr-result">결과 기업 혁신 방향과 미래 비즈니스 기회 이해</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>3회</b><span>3.10(수)</span><span>이론</span></div><div class="curr-body"><h4>2027 경제 대전환과 기업의 선택<br><small>데이터로 읽는 새로운 부의 흐름</small></h4><p class="curr-teacher">김광석 · 한국경제산업연구원 · 『머니트랜드2027』 공동저자</p><ul><li>2027년 국내외 경제환경과 주요 변수 분석</li><li>AI 산업 성장이 경제와 고용, 자본시장에 미치는 영향</li><li>산업별 성장 가능성과 새로운 투자 흐름</li><li>불확실성 속 기업이 준비해야 할 생존·성장 전략</li></ul><span class="curr-result">결과 경제 흐름을 바탕으로 한 기업 경영 및 미래시장 대응 전략 수립</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>4회</b><span>3.17(수)</span><span>이론</span></div><div class="curr-body"><h4>AI 전환을 성과로 연결하는 리더십과 조직 실행 전략</h4><p class="curr-teacher">권재현 · 안양대학교 교수</p><ul><li>대표·관리자·실무자의 AI 활용 역할과 책임</li><li>직원 참여를 이끌어내는 업무 재설계와 변화관리</li></ul><span class="curr-result">결과 우리 기업의 AI 도입 실행체계 초안 수립</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>5회</b><span>3.24(수)</span><span>기업 사례</span></div><div class="curr-body"><h4>중소기업 AI 전환의 실제<br><small>기업 현장 사례로 보는 도입과 운영</small></h4><p class="curr-teacher">김영민 · 비드래프트 CTO</p><ul><li>AI 도입 배경과 우선 적용 업무의 선정 과정</li><li>실제 업무 흐름과 AI 적용 전후의 변화</li><li>구축·운영 과정의 비용, 시행착오와 직원 참여</li><li>사람의 확인 절차, 유지관리와 단계별 확산 방법</li></ul><span class="curr-result">결과 사례를 바탕으로 자사 실습·자동화 과제 1개 선정</span></div></div>
+  <div class="plan-group">기본 실습<small>5회</small></div>
+  <div class="curr-item"><div class="curr-num"><b>6회</b><span>4.7(수)</span><span>텍스트 ①</span></div><div class="curr-body"><h4>AI 리서치로 완성하는 시장 분석과 경영 의사결정</h4><p class="curr-teacher">정다금 · 한국인공지능전문교육원 원장</p><ul><li>시장·고객·경쟁사 관련 외부 정보 탐색</li><li>웹·PDF 등 자료의 출처 확인과 비교·검증</li><li>복수 자료를 종합한 기회·위험과 대응안 분석</li><li>근거와 실행 제안을 담은 경영 브리핑 작성</li></ul><span class="curr-result">결과 자사 시장·경쟁 분석 및 의사결정 브리핑</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>7회</b><span>4.14(수)</span><span>텍스트 ②</span></div><div class="curr-body"><h4>기업 문서와 내부 자료를 활용하는 AI 업무 파트너</h4><p class="curr-teacher">정다금 · 한국인공지능전문교육원 원장</p><ul><li>회사소개서·보고서·규정 등 내부 자료 구조화</li><li>자료에 근거한 질의응답·요약과 정보 재활용</li><li>자사 자료를 반영한 제안서·기획서 초안 작성</li><li>반복 활용할 문서 양식과 업무 지시문 정리</li></ul><span class="curr-result">결과 자사 자료 기반 지식노트와 업무 문서 1종</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>8회</b><span>4.21(수)</span><span>이미지 활용</span></div><div class="curr-body"><h4>기업의 브랜드를 시각화하는 AI 이미지 활용</h4><p class="curr-teacher">정다금 · 한국인공지능전문교육원 원장</p><ul><li>브랜드의 고객·메시지·시각 콘셉트 설정</li><li>제품·서비스를 표현하는 이미지 생성과 수정</li><li>배경·구도·색상 조정과 브랜드 일관성 유지</li><li>SNS·광고·행사에 맞는 홍보 이미지 제작</li></ul><span class="curr-result">결과 자사 제품·서비스 홍보 이미지와 응용 시안</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>9회</b><span>4.28(수)</span><span>영상 활용</span></div><div class="curr-body"><h4>아이디어를 마케팅 영상으로 만드는 AI 영상 활용</h4><p class="curr-teacher">정다금 · 한국인공지능전문교육원 원장</p><ul><li>고객과 활용 채널에 맞는 영상 메시지 기획</li><li>대본·장면 구성과 스토리보드 작성</li><li>이미지·영상·음성·자막을 연결한 제작 실습</li><li>기업 소개·제품 홍보용 숏폼 편집과 완성</li></ul><span class="curr-result">결과 자사 브랜드·제품 홍보용 짧은 영상 1편</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>10회</b><span>5.12(수)</span><span>에이전트 활용</span></div><div class="curr-body"><h4>AI 에이전트 제작과 기업 도입 판단</h4><p class="curr-teacher">김선정 · AI 엔지니어</p><ul><li>업무 목표·자료·실행 순서·승인 기준 설계</li><li>상담 답변 초안 등 간단한 업무 에이전트 제작</li><li>구축된 기업용 에이전트의 작동 과정 체험</li><li>자체 제작·서비스 구독·외부 구축의 비용·관리 비교</li></ul><span class="curr-result">결과 간단한 에이전트 시제품과 기업 도입 판단표</span></div></div>
+  <div class="plan-group">자동화 실습<small>2회</small></div>
+  <div class="curr-item"><div class="curr-num"><b>11회</b><span>5.19(수)</span><span>업무 자동화</span></div><div class="curr-body"><h4>기업의 생산성 극대화를 위한 초개인화 전략<br><small>업무 자동화 설계와 구축</small></h4><p class="curr-teacher">김철우 · ㈜세종기술 AITF팀장</p><ul><li>개인과 조직의 일하는 방식에 맞춘 업무 흐름 재설계</li><li>반복되는 일과 흩어진 정보를 하나의 업무 흐름으로 연결</li><li>사람의 판단과 AI의 실행이 이어지는 업무 운영 구조 구현</li><li>자사 업무에 맞춘 자동화의 적용 가능성과 활용 방향 점검</li></ul><span class="curr-result">결과 개인과 조직에 맞춘 업무 자동화 흐름 구현</span></div></div>
+  <div class="curr-item"><div class="curr-num"><b>12회</b><span>5.26(수)</span><span>마케팅 자동화</span></div><div class="curr-body"><h4>브랜드 &amp; 마케팅 자동화 전략<br><small>브랜드의 이야기를 성장으로 연결하는 전략</small></h4><p class="curr-teacher">김영민 · AI 엔지니어</p><ul><li>고객과 만나는 순간마다 일관된 브랜드의 목소리 설계</li><li>하나의 아이디어가 여러 모습으로 이어지는 콘텐츠 흐름 구성</li><li>필요한 이야기가 적절한 순간에 전달되는 운영 리듬 구현</li><li>고객 반응을 다음 기획으로 연결하는 마케팅 선순환 점검</li></ul><span class="curr-result">결과 브랜드 메시지의 확장과 지속 운영을 위한 자동화 흐름 구현</span></div></div>
+  <div class="plan-group">창의경영 · 수료<small>1회</small></div>
+  <div class="curr-item"><div class="curr-num"><b>13회</b><span>6.2(수)</span><span>창의경영 · 수료</span></div><div class="curr-body"><h4>AI 시대의 창의경영<br><small>아이디어를 콘텐츠와 브랜드 가치로</small></h4><p class="curr-teacher">박진호 · KAIST 김재철AI대학원 초빙교수</p><ul><li>AI로 달라지는 콘텐츠 제작 방식과 기업의 활용 기회</li><li>콘텐츠 제작 효율과 마케팅 예산의 합리적 배분</li><li>창의적 아이디어를 고객 공감과 브랜드 가치로 연결하는 방법</li><li>감성과 인문학적 통찰을 바탕으로 리더의 창의적 사고 확장</li></ul><span class="curr-result">결과 아이디어 중심의 콘텐츠 활용과 브랜드 성장 방향 정립</span></div></div>
+  <div class="modal-cta"><a class="mc-phone" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a><a class="mc-kakao" href="http://pf.kakao.com/_cfUPX">카카오톡 문의</a></div>
+</div>
+
 <div id="tpl-custom-edu" style="display:none;">
   <span class="modal-kicker">CUSTOM EDUCATION</span>
   <h3>기업·기관 맞춤 AI 교육</h3>
