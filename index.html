@@ -1661,24 +1661,7 @@ function initPromo(){
     v.src = 'assets/aielp-promo.mp4';
     var p = v.play();
     if(p && p.catch) p.catch(function(err){ if(err.name === 'NotAllowedError'){ v.muted = true; play(); } });
-    v.addEventListener('playing', function(){ setTimeout(soundRescue, 1500); }, {once:true});
     v.focus();
-  }
-  // 스피커가 늦게 켜지는 PC에서는 소리를 기다리느라 화면이 0초에 멈춘다.
-  // 그럴 때는 화면부터 음소거로 재생하고, 뒤에서 스피커를 깨운 다음 소리를 붙인다.
-  function soundRescue(){
-    if(v.paused || v.muted || v.currentTime > 0) return;
-    v.muted = true;
-    var waker = new Audio('assets/aielp-promo.mp4');
-    waker.volume = .01;
-    waker.ontimeupdate = function(){
-      if(!waker.currentTime) return;
-      waker.ontimeupdate = null;
-      waker.pause();
-      v.muted = false;
-    };
-    var p = waker.play();
-    if(p && p.catch) p.catch(function(){});
   }
   start.addEventListener('click', playFull);
   document.getElementById('promoReplay').addEventListener('click', playFull);
