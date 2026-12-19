@@ -77,8 +77,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdr
 header.on{background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(10,24,54,.08);}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px;}
 .logo img{height:42px;width:auto;}
-.menu{display:flex;gap:30px;list-style:none;}
-.menu a{font-size:17px;font-weight:700;color:var(--ink);transition:.2s;}
+.menu{display:flex;gap:clamp(10px,2.2vw - 13px,24px);list-style:none;}
+.menu a{white-space:nowrap;font-size:clamp(13.5px,.97vw + 3px,17px);font-weight:700;color:var(--ink);transition:.2s;}
 .menu a:hover{color:var(--blue);}
 .btn-nav{font-size:15.5px;font-weight:700;color:#fff;background:var(--grad);padding:13px 26px;border-radius:100px;box-shadow:0 6px 16px rgba(30,111,240,.35);transition:.25s;white-space:nowrap;}
 .btn-nav:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,111,240,.45);}
@@ -330,7 +330,7 @@ footer a:hover{color:var(--cyan);}
   .menu,.btn-nav,.nav-contact{display:none;}
   .burger{display:block;}
   .hero-inner{grid-template-columns:minmax(0,1fr);padding:20px 24px 64px;}
-  .hero-inner > .promo{order:1;}
+  .hero-inner > .promos{order:1;}
   .hero-inner > div:first-child{order:2;}
   .hero-inner > .stack{order:3;}
   .hero-bg::after{background:linear-gradient(180deg,rgba(6,20,50,.18) 0%,rgba(10,30,80,.35) 25%,rgba(18,64,180,.75) 60%,rgba(9,20,48,.95) 100%);}
@@ -537,10 +537,10 @@ footer a:hover{color:var(--cyan);}
 .img-lightbox .il-close{position:fixed;top:22px;right:26px;width:42px;height:42px;border-radius:50%;background:#fff;border:0;font-size:18px;cursor:pointer;color:var(--ink);}
 
 /* ═══ 홈화면 자동 팝업 (페이지 로드 시 즉시 표시) ═══ */
-/* 첫 화면 오른쪽에 3개를 나란히. 스크롤하면 함께 올라가 아래 영상을 가리지 않는다 */
+/* 첫 화면 오른쪽에 나란히. 스크롤하면 함께 올라가 아래 영상을 가리지 않는다 */
 .home-popup-layer{position:absolute;top:140px;left:0;right:20px;height:0;z-index:90;pointer-events:none;display:none;}
 .home-popup-layer.active{display:flex;justify-content:flex-end;align-items:flex-start;gap:12px;}
-.home-popup{flex:none;width:clamp(136px,calc((50vw + 4px)/4),250px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);pointer-events:auto;}
+.home-popup{flex:none;width:clamp(168px,16vw,260px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);pointer-events:auto;}
 .hp-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--grad);color:#fff;font-weight:700;font-size:13px;}
 .hp-head button{background:rgba(255,255,255,.25);border:0;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;}
 .hp-body{cursor:pointer;aspect-ratio:2/3;overflow:hidden;position:relative;display:block;}
@@ -556,22 +556,22 @@ footer a:hover{color:var(--cyan);}
   .hp-head button{flex-shrink:0;}
   .hp-foot{padding:8px 12px;}
 }
-@media (min-width:1081px) and (max-width:1679px){.hp-head{font-size:12px;padding:8px 8px 8px 10px;}.hp-head i{display:none;}.hp-foot{font-size:11px;padding:8px 10px;}.hp-foot label{gap:4px;}}
+@media (min-width:1081px) and (max-width:1679px){.hp-head{font-size:12px;padding:8px 8px 8px 10px;}.hp-foot{font-size:11px;padding:8px 10px;}.hp-foot label{gap:4px;}}
 @media (min-width:1081px) and (max-width:1319px){.hp-foot .hp-close-txt{display:none;}}
 /* 세로로 긴 현수막: 잘리지 않게 전체를 보이고 양옆은 같은 그림을 흐리게 채운다 */
 .hp-body .hp-fill{position:absolute;inset:0;filter:blur(14px);transform:scale(1.2);}
 .hp-body .hp-whole{position:relative;object-fit:contain;}
-.hp-cta{z-index:1;}.hp-cta b{display:block;color:#C6F432;}
+.hp-cta{z-index:1;}
 /* 행사 현장 사진 */
 .ev-photos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}.ev-photos::after{content:'';flex:1000 1 0;}
 .ev-photos img{flex:var(--r) 1 calc(var(--r)*170px);min-width:0;aspect-ratio:var(--r);height:auto;object-fit:cover;display:block;border-radius:12px;background:var(--navy-2);cursor:zoom-in;}
-@media (min-width:1081px) and (max-height:780px){.home-popup{width:clamp(136px,calc((50vw + 4px)/4),210px);}}
-@media (min-width:1081px) and (max-height:680px){.home-popup-layer{top:134px;}.home-popup{width:clamp(136px,calc((50vw + 4px)/4),198px);}}
-/* 태블릿·휴대폰: 맨 위 영상이 보이도록 화면 아래쪽에 3개를 한 줄로 띄운다 */
+@media (min-width:1081px) and (max-height:780px){.home-popup{width:clamp(168px,16vw,210px);}}
+@media (min-width:1081px) and (max-height:680px){.home-popup-layer{top:134px;}.home-popup{width:clamp(168px,16vw,190px);}}
+/* 태블릿·휴대폰: 맨 위 영상이 보이도록 화면 아래쪽에 한 줄로 띄운다 */
 @media (max-width:1080px){
   .home-popup-layer{position:fixed;top:auto;left:0;right:0;bottom:0;height:auto;z-index:150;pointer-events:auto;padding:12px 12px calc(8px + env(safe-area-inset-bottom));background:#081430;border-radius:18px 18px 0 0;box-shadow:0 -12px 34px rgba(3,12,38,.4);}
   .home-popup-layer.active{flex-wrap:wrap;justify-content:center;gap:8px;}
-  .home-popup{position:relative;width:calc((100% - 24px)/4);max-width:180px;border-radius:12px;box-shadow:none;}
+  .home-popup{position:relative;width:calc((100% - 8px)/2);max-width:min(150px,20vh);border-radius:12px;box-shadow:none;}
   .hp-head{position:absolute;top:5px;right:5px;z-index:2;padding:0;background:none;}
   .hp-head span,.hp-foot{display:none;}
   .hp-head button{width:28px;height:28px;background:rgba(8,20,48,.78);font-size:14px;}
@@ -676,6 +676,75 @@ footer a:hover{color:var(--cyan);}
   br.desk{display:none;}
   .prob-grid{grid-template-columns:1fr;}
 }
+/* ── 김부장의 AI 급소 ── */
+.kim{padding:110px 0;background:#F4F8FE;}
+.kim-top{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;}
+.kim-top>img{width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(10,24,54,.2);}
+.kim h2{font-family:'GmarketSans',var(--disp);font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.3;letter-spacing:-.5px;color:var(--ink);}
+.kim-sub{font-size:19px;font-weight:700;color:var(--royal);margin:6px 0 22px;}
+.kim-say{font-family:'GmarketSans',var(--disp);font-weight:700;font-size:21px;line-height:1.5;color:var(--ink);margin-bottom:12px;}
+.kim-top p:not([class]){color:#45526B;line-height:1.75;margin-bottom:12px;}
+.kim-btns,.kim-cta{display:flex;flex-wrap:wrap;gap:12px;}
+.kim-btns{margin-top:26px;}
+.kim .btn svg{width:20px;height:20px;}
+.kim-go{background:#C6F432;color:#0A1836;box-shadow:0 10px 26px rgba(150,190,20,.3);}
+.kim-go:hover{background:#D8FF55;transform:translateY(-3px);}
+.kim h3{font-family:'GmarketSans',var(--disp);font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.45;color:var(--ink);}
+.kim-h3{margin:84px 0 24px;}
+.kim-jobs{display:grid;grid-template-columns:repeat(12,1fr);gap:26px 24px;}
+.kim-jobs figure{margin:0;min-width:0;grid-column:span 5;}
+.kim-jobs figure:first-child,.kim-jobs figure:last-child{grid-column:span 7;}
+.kim-jobs img{width:100%;height:clamp(290px,27vw,390px);object-fit:cover;border-radius:16px;border:1px solid #D5E1F3;background:#0A1836;}
+.kim-jobs figure:nth-child(even) img{object-position:0 0;}
+.kim-jobs figcaption{padding:12px 4px 0;font-size:15px;line-height:1.55;color:var(--muted);}
+.kim-jobs b{display:block;font-size:17.5px;color:var(--ink);}
+.kim-info{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;margin-top:84px;padding:38px 40px;background:#fff;border-radius:20px;border:1px solid #DCE6F5;}
+.kim-facts dl{margin-top:20px;display:grid;gap:18px;}
+.kim-facts dl div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;}
+.kim-facts svg{grid-row:1/3;width:44px;height:44px;padding:11px;border-radius:12px;background:#E6EFFE;color:var(--royal);}
+.kim dt{font-size:14px;line-height:1.5;color:var(--muted);}
+.kim dd{font-weight:700;line-height:1.5;color:var(--ink);}
+.kim-class{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.kim-class>div{padding:24px 22px;border-radius:16px;}
+.kim-a{background:#DCE9FF;--k:#1948D6;}.kim-b{background:#D3F2F8;--k:#0B6478;}
+.kim-class svg{width:26px;height:26px;color:var(--k);margin-bottom:10px;}
+.kim-class span{display:block;font-size:15.5px;font-weight:700;color:var(--k);}
+.kim-class b{display:block;font-size:22px;line-height:1.45;margin:8px 0 10px;color:var(--ink);}
+.kim-class small{font-size:14.5px;color:#45526B;}
+.kim-class p{grid-column:1/-1;font-size:14.5px;color:var(--muted);}
+.kim-gain{display:grid;grid-template-columns:auto 1fr 300px;gap:28px 44px;align-items:center;margin-top:24px;padding:36px 40px;border-radius:20px;background:var(--navy);color:#fff;}
+.kim-gain h3{color:#fff;}
+.kim-gain ul{list-style:none;display:grid;gap:20px;}
+.kim-gain li,.kim-off{display:flex;gap:14px;font-size:15px;line-height:1.6;color:#C6D3EA;}
+.kim-gain svg{flex:none;width:26px;height:26px;margin-top:2px;color:#C6F432;}
+.kim-gain b{display:block;font-size:17.5px;color:#fff;}
+.kim-off{padding:24px 22px;border-radius:16px;background:#C6F432;color:#26330A;}
+.kim-off svg{color:#0A1836;}.kim-off b{font-size:20px;color:#0A1836;}
+.kim-gain p{grid-column:1/-1;font-size:13.5px;line-height:1.6;color:#A9B9D6;}
+.kim-cta{align-items:center;justify-content:center;margin-top:40px;}
+.kim-cta p{flex-basis:100%;text-align:center;font-size:14.5px;color:var(--muted);}
+@media (max-width:1080px){
+  .kim-top{grid-template-columns:1fr 1fr;gap:34px;}
+  .kim-info{grid-template-columns:1fr;gap:34px;}
+  .kim-gain{grid-template-columns:1fr;}
+}
+@media (max-width:760px){
+  .kim-top{grid-template-columns:1fr;gap:26px;}
+  .kim-top>img{order:-1;}
+}
+@media (max-width:640px){
+  .kim{padding:72px 0;}
+  .kim-sub{font-size:17px;margin-bottom:16px;}.kim-say{font-size:19px;}
+  .kim-btns .btn,.kim-cta .btn{flex:1 1 100%;justify-content:center;}
+  .kim-h3,.kim-info{margin-top:60px;}
+  .kim-jobs{gap:20px 14px;}
+  .kim-jobs figure,.kim-jobs figure:last-child{grid-column:span 6;}
+  .kim-jobs figure:first-child,.kim-jobs figure:nth-child(2){grid-column:1/-1;}
+  .kim-jobs img{height:auto;aspect-ratio:16/9;}
+  .kim-jobs figcaption{font-size:14px;}.kim-jobs b{font-size:16px;}
+  .kim-info,.kim-gain{padding:28px 20px;}
+  .kim-class{grid-template-columns:1fr;gap:12px;}
+}
 /* ── 과정 소개 영상 ── */
 .hero-bg{overflow:hidden;z-index:0;}
 .hero-bg .hero-dots,.hero-bg .glow{z-index:1;}
@@ -684,12 +753,11 @@ footer a:hover{color:var(--cyan);}
 .promo-wait{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:9px 18px;border-radius:100px;background:rgba(10,24,54,.85);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;}
 /* 영상 바로 밑: 재생 중에도 늘 보이는 신청 버튼 */
 .promo-apply{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding:0 14px 0 22px;border-radius:0 0 20px 20px;background:#0A1836;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 24px 50px rgba(3,12,38,.4);}
-.promo-apply b{font-size:17px;margin-right:12px;}
+.promo-apply b{display:block;font-size:17px;}
 .promo-apply .promo-pill{white-space:nowrap;}
 .promo [hidden]{display:none!important;}
 .promo-start{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;cursor:pointer;font-family:inherit;text-align:left;}
 .promo-start:focus-visible{outline:3px solid #C6F432;outline-offset:-5px;border-radius:20px 20px 0 0;}
-.promo-name{position:absolute;left:20px;bottom:26px;font-size:14px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.8);}
 .promo-pill{display:inline-flex;align-items:center;gap:9px;background:#C6F432;color:#0A1836;font-weight:800;font-size:16px;line-height:1.3;padding:13px 21px;border-radius:100px;transition:.2s;}
 .promo-pill svg{width:20px;height:20px;}
 .promo-start .promo-pill{position:absolute;right:20px;bottom:22px;box-shadow:0 8px 22px rgba(0,0,0,.45);}
@@ -707,8 +775,8 @@ footer a:hover{color:var(--cyan);}
 .promo-end div a,.promo-end button{background:none;border:0;color:#fff;font-family:inherit;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 4px;}
 .promo-summit{display:none;}
 @media (min-width:1081px){
-  /* 영상이 히어로 아래 경계에 걸쳐 보이도록: --pw 영상 너비, 150px 만큼 히어로 안쪽으로 */
-  .hero{--pw:min(840px,calc(100vw - 500px));background:#fff;}
+  /* 영상이 히어로 아래 경계에 걸쳐 보이도록: --pw 영상 한 개 너비, 150px 만큼 히어로 안쪽으로 */
+  .hero{--pw:calc((min(100vw - 48px,var(--max)) - 24px)/2);background:#fff;}
   .hero-bg{bottom:calc(var(--pw)*.5625 + 68px - 150px + 56px);}
   .hero-inner{width:min(100% - 48px,var(--max));gap:0 48px;padding:40px 0 56px;}
   .hero .badge{margin-bottom:16px;}
@@ -718,7 +786,7 @@ footer a:hover{color:var(--cyan);}
   .stack{height:400px;}
   .g-photo{width:60%;}
   .g-photo2{width:42%;}
-  .promo{grid-column:1/-1;width:var(--pw);margin:34px auto 0;}
+  .promos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px;}
   .problem{padding-top:64px;}
 }
 /* 세로가 낮은 노트북: 첫 화면에 영상 윗부분이 걸치도록 더 줄인다 */
@@ -728,7 +796,7 @@ footer a:hover{color:var(--cyan);}
   .hero .btn{padding:13px 26px;}
   .stack{height:350px;}
   .g-stat{top:16%;}
-  .promo{margin-top:26px;}
+  .promos{margin-top:26px;}
 }
 @media (min-width:1081px) and (max-height:680px){
   .hero .badge{display:none;}
@@ -736,18 +804,22 @@ footer a:hover{color:var(--cyan);}
   .g-stat{top:5%;}
 }
 @media (max-width:1080px){
-  .promo-summit{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 16px;border-radius:14px;background:rgba(6,20,50,.55);border:1px solid rgba(255,255,255,.3);color:#fff;}
+  .promos{display:grid;gap:16px;}
+  .promo-summit{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;background:rgba(6,20,50,.55);border:1px solid rgba(255,255,255,.3);color:#fff;}
   .promo-summit img{width:40px;height:56px;object-fit:cover;border-radius:6px;flex-shrink:0;}
   .promo-summit span{flex:1;min-width:0;font-size:13px;line-height:1.5;}
   .promo-summit b{display:block;font-size:15px;}
   .promo-summit em{font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap;}
 }
-@media (max-width:640px){
+@media (min-width:700px) and (max-width:1080px){
+  .promos{grid-template-columns:1fr 1fr;}
+  .promo-summit{grid-column:1/-1;}
+}
+@media (max-width:1000px){
   .promo-box{border-radius:16px 16px 0 0;}
   .promo-wait{font-size:12.5px;bottom:14px;}
-  .promo-apply{height:60px;padding:0 10px 0 14px;gap:8px;font-size:12.5px;border-radius:0 0 16px 16px;}
-  .promo-apply b{display:block;font-size:14px;margin:0;}
-  .promo-name{display:none;}
+  .promo-apply{height:auto;min-height:60px;padding:8px 10px 8px 14px;gap:8px;font-size:12.5px;border-radius:0 0 16px 16px;}
+  .promo-apply b{font-size:14px;}
   .promo-pill{font-size:13.5px;padding:10px 15px;gap:7px;}
   .promo-pill svg{width:17px;height:17px;}
   .promo-start .promo-pill{right:12px;bottom:14px;}
@@ -759,27 +831,18 @@ footer a:hover{color:var(--cyan);}
   .promo-summit b{font-size:13.5px;}
   .promo-summit em{font-size:12.5px;}
 }
+@media (max-width:360px){
+  .promo-apply{font-size:11.5px;padding-left:12px;}
+  .promo-apply b{font-size:12.5px;letter-spacing:-.4px;}
+  .promo-apply .promo-pill{font-size:12px;padding:9px 11px;}
+}
 </style>
 </head>
 <body>
 
 <!-- ═══ 홈화면 자동 팝업 (페이지 로드 시 즉시 표시, 클릭 없이 바로 보임) ═══ -->
 <div class="home-popup-layer" id="homePopupLayer">
-  <div class="home-popup hp-1" id="hpSummit">
-    <div class="hp-head">
-      <span>AI FUTURE SUMMIT<i style="font-style:normal"> 2026</i></span>
-      <button type="button" onclick="closeHomePopup('hpSummit')">✕</button>
-    </div>
-    <div class="hp-body" onclick="closeHomePopup('hpSummit');openModal('tpl-summit-detail')">
-      <span class="hp-cta"><b>성황리 종료</b>현장 보기 →</span>
-      <img src="assets/summit-2026-main-v3.webp" alt="AI FUTURE SUMMIT 2026 KAIST 미래전략 2027 특별 포럼 포스터 · 12월 17일(목) 그랜드모먼트 화이트홀 B2">
-    </div>
-    <div class="hp-foot">
-      <label><input type="checkbox" onclick="event.stopPropagation()" onchange="if(this.checked)hidePopupToday('hpSummit','popup_summit_hide')"> 오늘 하루 보지 않기</label>
-      <span class="hp-close-txt" onclick="closeHomePopup('hpSummit')">닫기</span>
-    </div>
-  </div>
-  <div class="home-popup hp-2" id="hpAielp4">
+  <div class="home-popup" id="hpAielp4">
     <div class="hp-head">
       <span>AIELP 4기 모집안내</span>
       <button type="button" onclick="closeHomePopup('hpAielp4')">✕</button>
@@ -793,7 +856,7 @@ footer a:hover{color:var(--cyan);}
       <span class="hp-close-txt" onclick="closeHomePopup('hpAielp4')">닫기</span>
     </div>
   </div>
-  <div class="home-popup hp-2" id="hpAielp4b">
+  <div class="home-popup" id="hpAielp4b">
     <div class="hp-head">
       <span>AIELP 4기 과정안내</span>
       <button type="button" onclick="closeHomePopup('hpAielp4b')">✕</button>
@@ -806,20 +869,6 @@ footer a:hover{color:var(--cyan);}
     <div class="hp-foot">
       <label><input type="checkbox" onclick="event.stopPropagation()" onchange="if(this.checked)hidePopupToday('hpAielp4b','popup_aielp4b_hide')"> 오늘 하루 보지 않기</label>
       <span class="hp-close-txt" onclick="closeHomePopup('hpAielp4b')">닫기</span>
-    </div>
-  </div>
-  <div class="home-popup hp-3" id="hpGala">
-    <div class="hp-head">
-      <span>AI Innovation Gala<i style="font-style:normal"> 2026</i></span>
-      <button type="button" onclick="closeHomePopup('hpGala')">✕</button>
-    </div>
-    <div class="hp-body" onclick="closeHomePopup('hpGala');openModal('tpl-gala-detail')">
-      <span class="hp-cta">자세히 보기 →</span>
-      <img src="assets/c23c8c040469d3d5.jpg" alt="AI Innovation Gala 2026 현장 사진">
-    </div>
-    <div class="hp-foot">
-      <label><input type="checkbox" onclick="event.stopPropagation()" onchange="if(this.checked)hidePopupToday('hpGala','popup_gala_hide')"> 오늘 하루 보지 않기</label>
-      <span class="hp-close-txt" onclick="closeHomePopup('hpGala')">닫기</span>
     </div>
   </div>
   <div class="hp-all">
@@ -847,6 +896,7 @@ footer a:hover{color:var(--cyan);}
     <ul class="menu">
       <li><a href="#about">교육원 소개</a></li>
       <li><a href="#aielp">AIELP최고위과정</a></li>
+      <li><a href="#kim">김부장의 AI급소</a></li>
       <li><a href="#svc-custom">기업·기관 AI교육</a></li>
       <li><a href="#ai-solution">AI 도입·솔루션</a></li>
       <li><a href="#events">행사&amp;네트워크</a></li>
@@ -868,6 +918,7 @@ footer a:hover{color:var(--cyan);}
   <ul>
     <li><a href="#about" onclick="return mobileNavCat(event,'about')">교육원 소개</a></li>
     <li><a href="#aielp" onclick="return mobileNavCat(event,'aielp')">AIELP최고위과정</a></li>
+    <li><a href="#kim" onclick="return mobileNavCat(event,'svc')">김부장의 AI급소</a></li>
     <li><a href="#svc-custom" onclick="return mobileNavCat(event,'svc')">기업·기관 AI교육</a></li>
     <li><a href="#ai-solution" onclick="return mobileNavCat(event,'svc')">AI 도입·솔루션</a></li>
     <li><a href="#events" onclick="return mobileNavCat(event,'events')">행사&amp;네트워크</a></li>
@@ -925,26 +976,48 @@ footer a:hover{color:var(--cyan);}
     </div>
 
     <!-- 과정 소개 영상: 무음 미리보기 자동 재생 → 누르면 소리와 함께 전체 재생 → 끝나면 신청 버튼 -->
-    <div class="promo">
-      <div class="promo-box">
-        <video id="promoFull" playsinline preload="none" aria-label="AIELP 과정 소개 영상"></video>
-        <video id="promoVideo" muted loop playsinline preload="none" poster="assets/aielp-promo-poster.webp" aria-label="AIELP 과정 소개 영상"></video>
-        <button type="button" class="promo-start" id="promoStart">
-          <span class="promo-name">AIELP 과정 소개 영상</span>
-          <span class="promo-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>소리 켜고 처음부터 보기</span>
-        </button>
-        <button type="button" class="promo-pause" id="promoPause" aria-label="미리보기 멈추기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-        <i class="promo-bar" id="promoBar"><b></b></i>
-        <span class="promo-wait" id="promoWait" role="status" hidden>소리를 준비하고 있습니다. 곧 처음부터 시작합니다</span>
-        <div class="promo-end" id="promoEnd" hidden>
-          <p>AIELP 최고위과정 4기<br>2027년 2월 24일 개강</p>
+    <div class="promos">
+      <div class="promo" id="promoAielp" data-full="assets/aielp-promo.mp4" data-preview="assets/aielp-promo-preview.mp4">
+        <div class="promo-box">
+          <video class="promo-full" playsinline preload="none" aria-label="AIELP 과정 소개 영상"></video>
+          <video class="promo-preview" muted loop playsinline preload="none" poster="assets/aielp-promo-poster.webp" aria-label="AIELP 과정 소개 영상"></video>
+          <button type="button" class="promo-start" aria-label="AIELP 과정 소개 영상 소리 켜고 처음부터 보기">
+            <span class="promo-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>소리 켜고 처음부터 보기</span>
+          </button>
+          <button type="button" class="promo-pause" aria-label="미리보기 멈추기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+          <i class="promo-bar"><b></b></i>
+          <span class="promo-wait" role="status" hidden>소리를 준비하고 있습니다. 곧 처음부터 시작합니다</span>
+          <div class="promo-end" hidden>
+            <p>AIELP 최고위과정 4기<br>2027년 2월 24일 개강</p>
+            <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
+            <div><a href="http://pf.kakao.com/_cfUPX" target="_blank" rel="noopener">다른 과정 카톡문의</a><button type="button" class="promo-replay">다시 보기</button></div>
+          </div>
+        </div>
+        <div class="promo-apply">
+          <span><b>AIELP 최고위과정 4기</b>2027년 2월 24일 개강</span>
           <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
-          <div><a href="http://pf.kakao.com/_cfUPX" target="_blank" rel="noopener">다른 과정 카톡문의</a><button type="button" id="promoReplay">다시 보기</button></div>
         </div>
       </div>
-      <div class="promo-apply">
-        <span><b>AIELP 최고위과정 4기</b>2027년 2월 24일 개강</span>
-        <a class="promo-pill" href="https://aielp.co.kr/apply-4th" target="_blank" rel="noopener">4기 상담신청하기 →</a>
+      <div class="promo" id="promoKim" data-full="assets/kim-promo.mp4" data-preview="assets/kim-promo-preview.mp4">
+        <div class="promo-box">
+          <video class="promo-full" playsinline preload="none" aria-label="김부장의 AI 급소 소개 영상"></video>
+          <video class="promo-preview" muted loop playsinline preload="none" poster="assets/kim-promo-poster.webp" aria-label="김부장의 AI 급소 소개 영상"></video>
+          <button type="button" class="promo-start" aria-label="김부장의 AI 급소 소개 영상 소리 켜고 처음부터 보기">
+            <span class="promo-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>소리 켜고 처음부터 보기</span>
+          </button>
+          <button type="button" class="promo-pause" aria-label="미리보기 멈추기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+          <i class="promo-bar"><b></b></i>
+          <span class="promo-wait" role="status" hidden>소리를 준비하고 있습니다. 곧 처음부터 시작합니다</span>
+          <div class="promo-end" hidden>
+            <p>김부장의 AI 급소<br>기업 업무자동화 에이전트AI 교육</p>
+            <a class="promo-pill" href="https://forms.gle/nAq4LRCgejk18vr56" target="_blank" rel="noopener">사전 신청하기 →</a>
+            <div><a href="#kim" onclick="showKim()">과정 안내 보기</a><button type="button" class="promo-replay">다시 보기</button></div>
+          </div>
+        </div>
+        <div class="promo-apply">
+          <span><b>김부장의 AI 급소</b>기업 업무자동화 에이전트AI 교육</span>
+          <a class="promo-pill" href="https://forms.gle/nAq4LRCgejk18vr56" target="_blank" rel="noopener">사전 신청하기 →</a>
+        </div>
       </div>
       <a class="promo-summit" href="#" onclick="openModal('tpl-summit-detail');return false;">
         <img src="assets/summit-2026-main-v3.webp" alt="">
@@ -1104,6 +1177,7 @@ footer a:hover{color:var(--cyan);}
         <h3>기업·기관 맞춤 AI 교육</h3>
         <p>공공기관·대학·소상공인·직장인까지, 업종과 직무를 분석해 설계하는 실습형 교육.</p>
         <a href="#" onclick="openModal('tpl-custom-edu');return false;">자세히 보기 →</a>
+        <a href="#kim" onclick="showKim()">김부장의 AI 급소 →</a>
       </div>
       <div class="svc-step" id="ai-solution" style="--pc:#14B8A6">
         <div class="svc-pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
@@ -1221,6 +1295,66 @@ footer a:hover{color:var(--cyan);}
       <div class="cmp-row ba-row"><div class="before">솔루션 도입부터 고민합니다</div><div class="arrow"><span>→</span></div><div class="after">진단·전략·실행·확산의 순서로 접근합니다</div></div>
     </div>
     <p style="max-width:680px;margin:40px auto 0;text-align:center;color:var(--ink);font-weight:700;font-size:17px;line-height:1.7;word-break:keep-all;">AIELP최고위과정을 통해 <br class="mob">리더는 AI 개발자가 되는 것이 아니라,<br>AI 시대에 더 나은 판단을 내리고 <br class="mob">기업의 변화를 이끄는 경영자가 됩니다.</p>
+  </div>
+</section>
+
+<!-- ═══ 김부장의 AI 급소: 기업 업무자동화 에이전트AI 교육 ═══ -->
+<section class="kim" id="kim" data-cat="svc">
+  <div class="wrap">
+    <div class="kim-top">
+      <div>
+        <h2>김부장의 AI 급소</h2>
+        <p class="kim-sub">기업 업무자동화 에이전트AI 교육</p>
+        <p class="kim-say">AI를 배우지 마라. AI를 부려라!</p>
+        <p>하루 8시간 업무를 30분으로 줄인 김부장의 실전 경험을 바탕으로, 8주 동안 우리 회사에 필요한 AI 직원과 업무자동화 시스템을 직접 만드는 과정입니다.</p>
+        <p>㈜세종기술 AI TF 팀장으로 기업 업무자동화를 이끌어 온 경험과 노하우를 전합니다. 경영지원, 인사, 회계, 영업, 생산, 구매, 품질관리까지 모든 부서의 일을 AI 에이전트로 연결합니다.</p>
+        <div class="kim-btns">
+          <a class="btn kim-go" href="https://forms.gle/nAq4LRCgejk18vr56" target="_blank" rel="noopener">사전 신청하기 →</a>
+          <button type="button" class="btn btn-plan" onclick="playKim()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></svg>소개 영상 보기</button>
+        </div>
+      </div>
+      <img src="assets/kim-key.webp" width="1030" height="650" loading="lazy" alt="보고서 자동화, 데이터 분석, 메일, 일정관리를 AI 에이전트에게 맡기고 쉬는 김부장">
+    </div>
+
+    <h3 class="kim-h3">AI 직원에게 이런 일을 맡깁니다</h3>
+    <div class="kim-jobs">
+      <figure><img src="assets/kim-3d.webp" width="1200" height="707" loading="lazy" alt="AI가 배치도를 보고 세운 철골과 탱크 3D 모델"><figcaption><b>3D 모델링</b>도면과 배치도를 보고 3D 모델까지 세웁니다</figcaption></figure>
+      <figure><img src="assets/kim-board.webp" width="1100" height="610" loading="lazy" alt="오늘 일정과 할 일이 정리된 업무 대시보드"><figcaption><b>일정 관리와 아침 브리핑</b>메일을 읽고 오늘 할 일만 추려 줍니다</figcaption></figure>
+      <figure><img src="assets/kim-drawing.webp" width="1000" height="632" loading="lazy" alt="AI가 그린 장비 설계 도면"><figcaption><b>설계 도면</b>회사의 치수와 배치 방식 그대로 그립니다</figcaption></figure>
+      <figure><img src="assets/kim-quote.webp" width="1200" height="619" loading="lazy" alt="AI가 작성한 견적서 예시"><figcaption><b>견적서와 매출 정리</b>말로 시키면 표와 차트로 만들어 줍니다</figcaption></figure>
+    </div>
+
+    <div class="kim-info">
+      <div class="kim-facts">
+        <h3>교육 안내</h3>
+        <dl>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><dt>교육 대상</dt><dd>기업 대표, 임원, 부서장, 관리자<br>AI TF팀과 실무책임자, 실무자</dd></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><dt>교육 기간</dt><dd>8주, 총 48시간</dd></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><dt>운영 예정</dt><dd>2027년 1월 24일~<span style="white-space:nowrap">4월 1일</span></dd></div>
+        </dl>
+      </div>
+      <div class="kim-class">
+        <div class="kim-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>A반 일요일 집중과정</span><b>매주 일요일<br>12:00~18:00</b><small>주 1회 6시간, 총 8회</small></div>
+        <div class="kim-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span>B반 저녁과정</span><b>매주 화·목요일<br>18:30~21:30</b><small>주 2회 3시간씩, 총 16회</small></div>
+        <p>개강일과 세부 일정은 확정된 뒤 안내합니다.</p>
+      </div>
+    </div>
+
+    <div class="kim-gain">
+      <h3>선착순 10명<br>특별 지원</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg><div><b>2027년 정부지원사업 우선 연계</b>교육·마케팅 비용 2,000만 원 지원을 목표로 관련 사업을 우선 연계합니다</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg><div><b>자동화 마케팅 프로그램 1개 지원</b>인스타그램, 블로그, 유튜브 가운데 하나를 고릅니다</div></li>
+      </ul>
+      <div class="kim-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M9 9h.01"/><path d="m15 9-6 6"/><path d="M15 15h.01"/></svg><div><b>수강료 10% 할인</b>사전 수요조사에 참여한 기업이 정식 등록할 때</div></div>
+      <p>정부지원금은 해당 사업의 공고, 신청 자격, 선정 결과에 따라 지원 여부와 금액이 달라집니다.</p>
+    </div>
+
+    <div class="kim-cta">
+      <a class="btn kim-go" href="https://forms.gle/nAq4LRCgejk18vr56" target="_blank" rel="noopener">사전 신청하기 →</a>
+      <a class="btn btn-plan" href="tel:18008327"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>1800-8327</a>
+      <p>사전 수요조사 설문이 새 창으로 열립니다.</p>
+    </div>
   </div>
 </section>
 
@@ -1690,8 +1824,7 @@ function openModal(id){
   var overlay = document.getElementById('modalOverlay');
   var content = document.getElementById('modalContent');
   if(!tpl || !overlay || !content) return;
-  var promo = document.getElementById('promoFull');
-  if(promo) promo.pause(); // 소개 영상 소리와 겹치지 않게
+  document.querySelectorAll('.promo-full').forEach(function(p){ p.pause(); }); // 소개 영상 소리와 겹치지 않게
   content.innerHTML = tpl.innerHTML;
   overlay.classList.add('open'); overlay.scrollTop = 0; overlay.firstElementChild.scrollTop = 0;
   document.body.style.overflow = 'hidden';
@@ -1733,10 +1866,8 @@ function toggleGalaMore(btn){
 }
 // 홈화면 자동 팝업 (페이지 로드 시 즉시 표시)
 var HOME_POPUPS = [
-  {id:'hpSummit', key:'popup_summit_hide'},
   {id:'hpAielp4', key:'popup_aielp4_hide'},
-  {id:'hpAielp4b', key:'popup_aielp4b_hide'},
-  {id:'hpGala', key:'popup_gala_hide'}
+  {id:'hpAielp4b', key:'popup_aielp4b_hide'}
 ];
 function closeHomePopup(id){
   var el = document.getElementById(id);
@@ -1813,42 +1944,41 @@ function initHomePopups(){
 }
 window.addEventListener('DOMContentLoaded', initHomePopups);
 // 과정 소개 영상: 가벼운 무음 미리보기(v)를 덮어 두고, 누르면 소리 있는 전체 영상(f)을 재생
-function initPromo(){
-  var v = document.getElementById('promoVideo'), f = document.getElementById('promoFull');
-  if(!v || !f) return;
-  var start = document.getElementById('promoStart'), end = document.getElementById('promoEnd');
-  var wait = document.getElementById('promoWait'), pause = document.getElementById('promoPause');
-  var barWrap = document.getElementById('promoBar'), bar = barWrap.firstElementChild;
-  var full = false, live = false, seen = false, stopped = false, timer = 0;
+// 한 영상을 소리로 틀면 다른 영상은 멈춘다
+var promoPlayers = [];
+function initPromo(box){
+  function el(c){ return box.querySelector('.promo-' + c); }
+  var v = el('preview'), f = el('full'), start = el('start'), end = el('end'), wait = el('wait'), pause = el('pause');
+  var barWrap = el('bar'), bar = barWrap.firstElementChild;
+  var full = false, live = false, seen = false, stopped = false, held = false, inView = false, timer = 0;
+  var me = {
+    hold: function(){
+      held = true;
+      if(full && !live){ // 소리를 준비하던 중이면 처음 화면으로 되돌린다
+        full = false;
+        clearTimeout(timer);
+        wait.hidden = true;
+        v.hidden = start.hidden = pause.hidden = barWrap.hidden = false;
+      }
+      f.pause(); v.pause();
+    },
+    release: function(){ held = false; if(!full && !stopped && inView) play(); }
+  };
+  promoPlayers.push(me);
   v.muted = true;
   function play(){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-  function loadFull(){ if(!f.src){ f.preload = 'auto'; f.src = 'assets/aielp-promo.mp4'; } }
+  function loadFull(){ if(!f.src){ f.preload = 'auto'; f.src = box.dataset.full; } }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
       var e = entries[entries.length - 1];
-      if(full || stopped) return;
-      if(!e.isIntersecting){ v.pause(); return; }
-      if(!v.src) v.src = 'assets/aielp-promo-preview.mp4';
+      inView = e.isIntersecting;
+      if(full || stopped || held) return;
+      if(!inView){ v.pause(); return; }
+      if(!v.src) v.src = box.dataset.preview;
       if(e.intersectionRatio >= .9 && !seen){ seen = true; v.currentTime = 0; } // 다 보이면 첫 장면부터
       play();
     }, {threshold:[0,.9]}).observe(v);
   }
-  // PC에 따라 스피커를 처음 켜는 데 수십 초가 걸린다. 화면을 처음 누를 때 소리 없는 파일로 미리 켜 두면 영상 소리가 바로 나온다
-  var warm = null;
-  function warmUp(){
-    if(warm || !matchMedia('(hover:hover) and (pointer:fine)').matches) return; // 휴대폰은 듣던 음악이 끊길 수 있어 제외
-    warm = document.createElement('video');
-    warm.loop = true;
-    warm.src = 'assets/aielp-warm.mp4';
-    var p = warm.play();
-    if(p && p.catch) p.catch(function(){ warm = null; });
-    setTimeout(function cool(){
-      if(full && !f.paused){ setTimeout(cool, 60000); return; }
-      if(warm) warm.pause();
-      warm = null;
-    }, 300000);
-  }
-  document.addEventListener('click', warmUp, true);
   // 미리보기가 돌기 시작하면 전체 영상을 미리 받아 두어, 누르는 즉시 소리가 나오게 한다
   v.addEventListener('playing', function(){
     var c = navigator.connection;
@@ -1889,6 +2019,7 @@ function initPromo(){
     full = false; live = false;
     clearTimeout(timer);
     f.pause(); v.pause();
+    promoPlayers.forEach(function(p){ if(p !== me) p.release(); });
     if(document.fullscreenElement) document.exitFullscreen();
     if(f.webkitDisplayingFullscreen) f.webkitExitFullscreen();
     f.controls = false;
@@ -1896,13 +2027,41 @@ function initPromo(){
     end.hidden = false;
     stopped = true; // 끝난 뒤에는 미리보기를 다시 돌리지 않는다
   }
+  f.addEventListener('play', function(){ promoPlayers.forEach(function(p){ if(p !== me) p.hold(); }); });
   f.addEventListener('timeupdate', function(){ if(full && f.currentTime > .02) show(); });
   f.addEventListener('pause', function(){ if(full && !f.ended) show(); }); // 준비 중에 안내창을 열면 멈춘 채로 넘긴다
   f.addEventListener('ended', function(){ if(full) finish(); });
   start.addEventListener('click', playFull);
-  document.getElementById('promoReplay').addEventListener('click', playFull);
+  el('replay').addEventListener('click', playFull);
 }
-window.addEventListener('DOMContentLoaded', initPromo);
+// PC에 따라 스피커를 처음 켜는 데 수십 초가 걸린다. 화면을 처음 누를 때 소리 없는 파일로 미리 켜 두면 영상 소리가 바로 나온다
+var warm = null;
+function warmUp(){
+  if(warm || !matchMedia('(hover:hover) and (pointer:fine)').matches) return; // 휴대폰은 듣던 음악이 끊길 수 있어 제외
+  warm = document.createElement('video');
+  warm.loop = true;
+  warm.src = 'assets/aielp-warm.mp4';
+  var p = warm.play();
+  if(p && p.catch) p.catch(function(){ warm = null; });
+  setTimeout(function cool(){
+    if([].some.call(document.querySelectorAll('.promo-full'), function(f){ return !f.paused; })){ setTimeout(cool, 60000); return; }
+    if(warm) warm.pause();
+    warm = null;
+  }, 300000);
+}
+// 과정 안내로 이동 (휴대폰에서 다른 메뉴만 보던 중이면 전체를 다시 연다)
+function showKim(){
+  if(document.getElementById('kim').style.display === 'none') showAllSections();
+}
+function playKim(){
+  var box = document.getElementById('promoKim');
+  box.scrollIntoView({block:'center'});
+  box.querySelector('.promo-start').click();
+}
+window.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.promo').forEach(initPromo);
+  document.addEventListener('click', warmUp, true);
+});
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeModal();
 });
